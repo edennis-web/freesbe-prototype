@@ -4807,6 +4807,69 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 .proto:not(#v2) .cgc + .prw,.proto:not(#v2) .st3 + .prw{margin-top:var(--gap)!important}
 /* V5 charging tab: its section title gets the same space as every other title */
 .proto:not(#v2) .cg .cg-h{margin-top:20px!important}
+</style><style data-layer="layer-type.css">/* Type hierarchy (Eden 03.12, client: "too much cognitive load, fix weights and hierarchy").
+   Only 3 weights exist (Erica Sans FOT Light 300 / Regular 400 / Bold 700), so hierarchy comes from size + weight + colour:
+     T1 screen title ........ 22/28 Bold, ink
+     T2 section title ....... 16/22 Bold, ink
+     T3 card title .......... 16/22 Bold, ink   (featured card headline 18/24 Bold)
+     T4 tile title .......... 14/20 Bold, ink   (one bold line per tile)
+     row / body ............. 14/20 Regular, ink (list rows are NOT bold any more)
+     secondary .............. 12/16 Regular, #757575 (one grey everywhere)
+     caption / units ........ 11/14 Regular, #757575
+     numbers ................ system font: key figures 18 Medium, hero figures Light
+     buttons 14 Bold, status tags 12 Bold in their colour. No 500/600/800 in Erica (they only fell back anyway). */
+.proto:not(#v2){--ink:#262626;--mut:#757575;--numf:-apple-system,"SF Pro Display","SF Pro Text",system-ui,sans-serif}
+
+/* T1 screen titles: one size */
+.proto:not(#v2) .band .lt2,.proto:not(#v2) .band .lt2.tabt,.proto:not(#v2) .c6-id h1,.proto:not(#v2) .me-row>span>b{font-size:22px!important;line-height:28px!important;font-weight:700!important}
+.proto:not(#v2) .fhh .hello{font-size:24px!important;line-height:30px!important;font-weight:700!important}
+.proto:not(#v2) .band .sub2,.proto:not(#v2) .band .sub3{font-size:12px!important;line-height:16px!important;font-weight:400!important}
+
+/* T2 section titles */
+.proto:not(#v2) .fsec>b,.proto:not(#v2) .gsec,.proto:not(#v2) .svsec,.proto:not(#v2) .h5,.proto:not(#v2) .c4-h{font-size:16px!important;line-height:22px!important;font-weight:700!important;color:var(--ink)!important}
+
+/* T3 card titles (16) and featured headlines (18) */
+.proto:not(#v2) .c6-h>b,.proto:not(#v2) .c6-ins-t>b,.proto:not(#v2) .c4-help-t>b,.proto:not(#v2) .mrow .rtx>b,.proto:not(#v2) .cc .ccnm,.proto:not(#v2) .pr>b,.proto:not(#v2) .cc>b{font-size:16px!important;line-height:22px!important;font-weight:700!important}
+.proto:not(#v2) .nextd h4,.proto:not(#v2) .cfh b,.proto:not(#v2) .pfh b,.proto:not(#v2) .rs-h b{font-size:18px!important;line-height:24px!important;font-weight:700!important}
+
+/* T4 tile titles: one bold line per tile, subtitle secondary */
+.proto:not(#v2) .c6-tile>b,.proto:not(#v2) .t .tx>b,.proto:not(#v2) .svc>b,.proto:not(#v2) .hgrp .hat>b,.proto:not(#v2) .hct>b,.proto:not(#v2) .hbt>b{font-size:14px!important;line-height:20px!important;font-weight:700!important;color:var(--ink)}
+.proto:not(#v2) .svc>small{font-size:12px!important;line-height:16px!important}
+
+/* list rows: Regular, not bold (the biggest source of noise) */
+.proto:not(#v2) .c6-row .c6-rt>b,.proto:not(#v2) .c6-row .c6-rv>b,.proto:not(#v2) .c5-sr>b,.proto:not(#v2) .srow .rtx>b,.proto:not(#v2) .rrow .rtx>b,.proto:not(#v2) .erow .etx>b,
+.proto:not(#v2) .rs-opt b,.proto:not(#v2) .pfr>span>b,.proto:not(#v2) .rf-t>b.rf-v,.proto:not(#v2) .cg-near b{font-size:14px!important;line-height:20px!important;font-weight:400!important;color:var(--ink)!important}
+.proto:not(#v2) .c6-row .c6-rv>b.warn{color:#C77A12!important}
+/* spec rows: label grey, value ink, both regular */
+.proto:not(#v2) .c5-sr>span{font-size:14px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .c5-sec>summary>b{font-size:14px!important;line-height:20px!important;font-weight:700!important}
+
+/* secondary text: one size, one grey */
+.proto:not(#v2) .c6-rt>small,.proto:not(#v2) .rtx>small,.proto:not(#v2) .etx>small,.proto:not(#v2) .rw small,.proto:not(#v2) .rw>span.v,.proto:not(#v2) .c6-tile>small,.proto:not(#v2) .t .tx>small:not(.tdue),
+.proto:not(#v2) .c6-h>small,.proto:not(#v2) .c6-ins-t>small,.proto:not(#v2) .pfr>span>small,.proto:not(#v2) .rf-t>small,.proto:not(#v2) .rpr>small,.proto:not(#v2) .rs-opt small,.proto:not(#v2) .nextd .place,
+.proto:not(#v2) .cst,.proto:not(#v2) .v5kt,.proto:not(#v2) .hst em,.proto:not(#v2) .minis small,.proto:not(#v2) .t2>small,.proto:not(#v2) .cfh small,.proto:not(#v2) .top .meta span{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .c6-tile>small.warn{color:var(--mut)!important}
+
+/* captions and units */
+.proto:not(#v2) .c4-stats small,.proto:not(#v2) .c4-help-t>small,.proto:not(#v2) .c4-stats em,.proto:not(#v2) .c6-front{font-size:11px!important;line-height:14px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .c4-help-t>small{font-size:12px!important;line-height:16px!important}
+.proto:not(#v2) .c6-psi small{font-size:11px!important}
+.proto:not(#v2) .c6-tag{font-size:11px!important}
+
+/* quick actions under the car card: small label, regular */
+.proto:not(#v2) .cqa .q>b{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:var(--ink)!important}
+
+/* numbers: system font, one rhythm */
+.proto:not(#v2) .c4-stats div>b,.proto:not(#v2) .t2>b,.proto:not(#v2) .minis b,.proto:not(#v2) .rpr>b,.proto:not(#v2) .edt>b{font-family:var(--numf)!important;font-size:18px!important;line-height:24px!important;font-weight:500!important;color:var(--ink)!important}
+.proto:not(#v2) .edt>b{font-size:20px!important}
+.proto:not(#v2) .edt>small{font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .statc .pct,.proto:not(#v2) .v5p{font-family:var(--numf)!important;font-weight:300!important}
+
+/* buttons and status labels keep bold; tab bar: regular, the current tab bold */
+.proto:not(#v2) .tabcap span{font-weight:400!important}
+.proto:not(#v2) .tabcap span.on{font-weight:700!important}
+.proto:not(#v2) .addrow{font-weight:700!important}
+.proto:not(#v2) .v5r>b{font-family:var(--numf)!important;font-weight:500!important}
 </style><script>/* V3: the home carousels (cars, home chargers, promos) are easy with a mouse.
    - dots jump to a card and follow the scroll
    - grab and drag: the cards follow the mouse, a 40px flick moves one card
