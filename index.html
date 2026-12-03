@@ -14,6 +14,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+html,body{height:100svh}   /* iPhone Safari: only the part above its own toolbar */
 body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;direction:rtl;display:grid;grid-template-rows:56px minmax(0,1fr)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
@@ -93,7 +94,7 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
   function has(v,s){ return !v.only||v.only.indexOf(s)>-1; }
   function menu(v){ return v.menu||ALL; }
   function file(s,v){ var M=menu(v||V(state.v)); for(var g=0;g<M.length;g++) for(var i=0;i<M[g][1].length;i++) if(M[g][1][i][0]===s) return M[g][1][i][2]; return null; }
-  var BUST='&b=1796301137';   // build stamp (client build sets it) so phones never show a cached page after an update
+  var BUST='&b=1796301390';   // build stamp (client build sets it) so phones never show a cached page after an update
   function src(v,s){ var f=file(s,v), h=f.indexOf('#'), q='?embed=1'+BUST; return v.id+'/'+(h<0?f+q:f.slice(0,h)+q+f.slice(h)); }
   function render(){
     var v=V(state.v); if(!file(state.s,v)||!has(v,state.s)) state.s='home';
@@ -111,10 +112,10 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
   // one fit for every built version (V1's own fit made it smaller and top-pinned): the phone is centred in the frame
   // with 16px clear on every side, the same size in V1 and V2, never cut off
   function fit(){ try{ var d=frame.contentDocument, st=d&&d.querySelector('.stagewrap > .stage'); if(!st) return;
-    var W=frame.clientWidth, H=frame.clientHeight, P=W<520?16:24, k=Math.min((H-2*P)/736,(W-2*P)/340);
+    var W=frame.clientWidth, H=frame.clientHeight, P=W<520?16:24, T=W<520?12:20, B=W<520?28:28, k=Math.min((H-T-B)/736,(W-2*P)/340);
     var s=d.getElementById('vw-fit'); if(!s){ s=d.createElement('style'); s.id='vw-fit'; d.head.appendChild(s); }
     s.textContent='html .pbar,html .pfoot{display:none!important}'
-      +'html body .stagewrap{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;overflow:hidden!important}'
+      +'html body .stagewrap{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:'+T+'px 0 '+B+'px!important;box-sizing:border-box!important;margin:0!important;overflow:hidden!important}'
       +'html body .stagewrap > .stage{transform:scale('+k+')!important;transform-origin:center!important;margin:'+((k-1)*368)+'px '+((k-1)*170)+'px!important}';
   }catch(e){} }
   addEventListener('resize',function(){ fit(); setTimeout(fit,120); });

@@ -3579,6 +3579,10 @@ body:not(.proto):not(#v2) .pchips a{font-size:13px}
 .proto:not(#v2) .pr img{width:80px!important;height:80px!important}
 .proto:not(#v2) .pr .prb,.proto:not(#v2) .pr > em{align-self:flex-start!important;margin-top:8px!important}
 .proto:not(#v2) .fgrid .t b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+
+/* iPhone Safari doesn't clip blurred children to the screen's rounded corners: round the bar itself + clip the screen (Eden 03.12) */
+.proto:not(#v2) .tabs{border-radius:0 0 43px 43px!important}
+.screen{clip-path:inset(0 round 43px)}
 </style><style data-layer="layer-v3.css">/* freesbe · V2 layer (on top of v2.css + v3.css)
    1. mobile type scale  2. header band for every inner page  3. car profile (על הרכב) */
 
