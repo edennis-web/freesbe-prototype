@@ -4789,8 +4789,7 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 .proto:not(#v2) .scr .nrw em,.proto:not(#v2) .scr .cg-tag,.proto:not(#v2) .scr .c6-tag{min-width:72px!important;box-sizing:border-box!important;text-align:center!important;justify-content:center!important;display:inline-flex!important;align-items:center!important}
 .proto:not(#v2) .scr .c6-tag{min-width:48px!important}
 
-/* map-pin icons: the round head carries the weight, 1.4px above the shape's middle -> nudge down 1px to sit on the text */
-.proto:not(#v2) .scr .v5k svg,.proto:not(#v2) .scr .nextd .place svg{transform:translateY(1px)}
+/* (pin nudge removed 03.12: measured ink, the text body and the pin are centred without it) */
 
 /* bottom nav: same shadow language as the cards, cast upwards */
 .proto:not(#v2) .tabs{box-shadow:0 -1px 2px rgba(38,38,38,.04),0 -10px 24px -10px rgba(38,38,38,.22)!important}
@@ -4839,6 +4838,8 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 
 /* % is part of the number: same font, size, weight and colour as the digits */
 .proto:not(#v2) .scr .v5p sup,.proto:not(#v2) .scr .cg-nums>div:first-child b em,.proto:not(#v2) .scr .c4-stats b[dir=ltr] em{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;margin:0!important}
+/* home chips: the 3D icons' drawn part sits ~1px above the letters (measured ink, 03.12) -> lower them 1px */
+.proto:not(#v2) .scr .chips .chip img{transform:translateY(1px)}
 </style><script>/* V3: the home carousels (cars, home chargers, promos) are easy with a mouse.
    - dots jump to a card and follow the scroll
    - grab and drag: the cards follow the mouse, a 40px flick moves one card
