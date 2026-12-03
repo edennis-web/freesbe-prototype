@@ -93,7 +93,8 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
   function has(v,s){ return !v.only||v.only.indexOf(s)>-1; }
   function menu(v){ return v.menu||ALL; }
   function file(s,v){ var M=menu(v||V(state.v)); for(var g=0;g<M.length;g++) for(var i=0;i<M[g][1].length;i++) if(M[g][1][i][0]===s) return M[g][1][i][2]; return null; }
-  function src(v,s){ var f=file(s,v), h=f.indexOf('#'); return v.id+'/'+(h<0?f+'?embed=1':f.slice(0,h)+'?embed=1'+f.slice(h)); }
+  var BUST='&b=1796301137';   // build stamp (client build sets it) so phones never show a cached page after an update
+  function src(v,s){ var f=file(s,v), h=f.indexOf('#'), q='?embed=1'+BUST; return v.id+'/'+(h<0?f+q:f.slice(0,h)+q+f.slice(h)); }
   function render(){
     var v=V(state.v); if(!file(state.s,v)||!has(v,state.s)) state.s='home';
     vers.innerHTML=''; VERSIONS.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.textContent=x.id.toUpperCase();
@@ -107,7 +108,17 @@ button:focus-visible{outline:2px solid var(--tq-d);outline-offset:2px}
   function go(v,s){ state.v=v; state.s=s; var h='#'+v+'-'+s; if(location.hash!==h) history.replaceState(null,'',h); render(); }
   function read(){ var m=/^#(v\d+)-([a-z]+)$/.exec(location.hash||''); if(m){ state.v=V(m[1]).id; state.s=m[2]; } }
   // keep the menu in sync when you navigate inside the prototype
-  frame.addEventListener('load',function(){ try{
+  // one fit for every built version (V1's own fit made it smaller and top-pinned): the phone is centred in the frame
+  // with 16px clear on every side, the same size in V1 and V2, never cut off
+  function fit(){ try{ var d=frame.contentDocument, st=d&&d.querySelector('.stagewrap > .stage'); if(!st) return;
+    var W=frame.clientWidth, H=frame.clientHeight, P=W<520?16:24, k=Math.min((H-2*P)/736,(W-2*P)/340);
+    var s=d.getElementById('vw-fit'); if(!s){ s=d.createElement('style'); s.id='vw-fit'; d.head.appendChild(s); }
+    s.textContent='html .pbar,html .pfoot{display:none!important}'
+      +'html body .stagewrap{position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;overflow:hidden!important}'
+      +'html body .stagewrap > .stage{transform:scale('+k+')!important;transform-origin:center!important;margin:'+((k-1)*368)+'px '+((k-1)*170)+'px!important}';
+  }catch(e){} }
+  addEventListener('resize',function(){ fit(); setTimeout(fit,120); });
+  frame.addEventListener('load',function(){ fit(); setTimeout(fit,80); setTimeout(fit,500); try{
     // the original login page has no embed mode: hide its page bar here (the file itself stays untouched)
     var d=frame.contentDocument; if(d&&d.querySelector('.bar .pchips')&&!d.getElementById('vw-embed')){ var st=d.createElement('style'); st.id='vw-embed';
       st.textContent='.bar{display:none!important}'; d.head.appendChild(st); frame.contentWindow.dispatchEvent(new Event('resize')); }
