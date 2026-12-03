@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הפריסבי שלי</title>
 <style>
-@font-face{font-family:"EricaSansFOT";src:url(fonts/EricaSansFOT-Regular.ttf) format("truetype");font-weight:351 550;font-display:swap;unicode-range:U+0000-0024,U+0026-002F,U+003A-20A9,U+20AB-FFFF}
-@font-face{font-family:"EricaSansFOT";src:url(fonts/EricaSansFOT-Bold.ttf) format("truetype");font-weight:551 900;font-display:swap;unicode-range:U+0000-0024,U+0026-002F,U+003A-20A9,U+20AB-FFFF}
+@font-face{font-family:"EricaSansFOT";src:url(fonts/EricaSansFOT-Regular.ttf) format("truetype");ascent-override:76%;descent-override:24%;line-gap-override:0%;font-weight:351 550;font-display:swap;unicode-range:U+0000-0024,U+0026-002F,U+003A-20A9,U+20AB-FFFF}
+@font-face{font-family:"EricaSansFOT";src:url(fonts/EricaSansFOT-Bold.ttf) format("truetype");ascent-override:76%;descent-override:24%;line-gap-override:0%;font-weight:551 900;font-display:swap;unicode-range:U+0000-0024,U+0026-002F,U+003A-20A9,U+20AB-FFFF}
 /* login · phone + SMS code for freesbe customers, or continue as a guest (→ "אין כלום, רוצה להטעין") */
 :root{--tq:#61D4D2;--tq-d:#368E8D;--ink:#262626;--mut:#757575;--line:#ECECEC;--bg:#F5F8F9;
   --f:"EricaSansFOT",-apple-system,"SF Pro Text",system-ui,sans-serif;--num:-apple-system,"SF Pro Display",system-ui,sans-serif}
@@ -1654,7 +1654,44 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 .proto:not(#v2) .tabcap span{font-weight:400!important}
 .proto:not(#v2) .tabcap span.on{font-weight:700!important}
 .proto:not(#v2) .addrow{font-weight:700!important}
-.proto:not(#v2) .v5r>b{font-family:var(--numf)!important;font-weight:500!important}
+
+/* ---- pass 2 (Eden 03.12: "percentages not in the right weight", calm + optically centred) ----
+   Numbers: ONE weight. Every figure is system font Semibold 600; its unit (% / ק"מ / kWh / PSI) is Regular, grey, smaller,
+   sitting on the same baseline (no superscript). Sizes: screen hero 34, card hero 26, featured 24, key figure 18, inline 14. */
+.proto:not(#v2) .scr .c4-stats div>b,.proto:not(#v2) .scr .t2>b,.proto:not(#v2) .scr .minis b,.proto:not(#v2) .scr .rpr>b,.proto:not(#v2) .scr .edt>b{font-weight:600!important;letter-spacing:-.01em}
+.proto:not(#v2) .scr .v5p{font:600 26px/30px var(--numf)!important;letter-spacing:-.02em;color:var(--ink)!important}
+.proto:not(#v2) .scr .v5p sup{font:400 14px/1 var(--numf)!important;color:var(--mut)!important;vertical-align:baseline!important;top:0!important;margin-inline-start:1px}
+.proto:not(#v2) .scr .v5r>b{font:600 14px/20px var(--numf)!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .cg-nums b{font:600 34px/1 var(--numf)!important;letter-spacing:-.02em}
+.proto:not(#v2) .scr .cg-nums b em,.proto:not(#v2) .scr .c4-stats em{font:400 14px/1 var(--numf)!important;color:var(--mut)!important;font-style:normal!important;margin-inline-start:2px}
+.proto:not(#v2) .scr .cg-nums small{font-size:12px!important;font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .scr .cg-left b,.proto:not(#v2) .scr .kwh{font-family:var(--numf)!important;font-size:34px!important;font-weight:600!important;letter-spacing:-.02em}
+.proto:not(#v2) .scr .cg-big{font:600 24px/1.2 var(--numf)!important}
+.proto:not(#v2) .scr .statc .pct{font-family:var(--numf)!important;font-weight:600!important}
+.proto:not(#v2) .scr .c6-psi{font-family:var(--numf)!important;font-weight:600!important}
+.proto:not(#v2) .scr .c6-psi small{font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .scr .edt>b{font-size:20px!important}
+
+/* Erica has no 500/600/800: say what is really drawn. Labels/chips Regular, names Bold */
+.proto:not(#v2) .scr .tdue,.proto:not(#v2) .scr .tdue bdi{font-weight:400!important;color:#368E8D!important}
+.proto:not(#v2) .scr .cfl>span,.proto:not(#v2) .scr .att,.proto:not(#v2) .scr .cx-acth,.proto:not(#v2) .scr .c7-h1,.proto:not(#v2) .scr .act{font-weight:400!important}
+.proto:not(#v2) .scr .band .gh>b{font-weight:700!important}
+.proto:not(#v2) .scr .statc .meta>b{font-weight:400!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .docw>span>b{font-weight:700!important}
+.proto:not(#v2) .scr .v5l,.proto:not(#v2) .scr .v5l em{font-size:12px!important;font-weight:400!important}
+.proto:not(#v2) .scr .v5ku{font-size:11px!important;font-weight:400!important}
+.proto:not(#v2) .scr .cg-nums b em,.proto:not(#v2) .scr .c4-stats em{margin:0 1px!important}
+/* charging session: figures follow the number rule, sub-line regular */
+.proto:not(#v2) .scr .cfs>div>b{font:600 18px/24px var(--numf)!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .sesb>b{font:600 14px/20px var(--numf)!important;color:var(--ink)!important}
+.proto:not(#v2) .scr .sesb>small{font-weight:400!important;color:var(--mut)!important}
+.proto:not(#v2) .scr .ring .kwh{font-size:34px!important}
+.proto:not(#v2) .scr .cx-sg{padding:12px 10px!important}
+.proto:not(#v2) .scr .cfs>div>small,.proto:not(#v2) .scr .c4-stats small,.proto:not(#v2) .scr .minis small{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:var(--mut)!important}
+/* number + unit on one baseline: % hugs the number, a word unit (ק"מ) gets a small space */
+.proto:not(#v2) .scr .c4-stats div>b{align-items:baseline!important;gap:3px!important}
+.proto:not(#v2) .scr .c4-stats div>b[dir=ltr]{gap:1px!important}
+.proto:not(#v2) .scr .c4-stats em{margin:0!important}
 </style>
 </body>
 </html>
