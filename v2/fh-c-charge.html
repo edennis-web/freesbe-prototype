@@ -4841,12 +4841,9 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 /* home chips: the 3D icons' drawn part sits ~1px above the letters (measured ink, 03.12) -> lower them 1px */
 .proto:not(#v2) .scr .chips .chip img{transform:translateY(1px)}
 
-/* ---- home promo carousel (Eden 06.12): keep the original cards (colours, image, button) and only unify the text:
-   eyebrow 12 Regular (not bold, so it never competes with the title), title 16 Bold in a fixed 2-line slot so the
-   details line and the button sit at the same height in every card, details 12 Regular. Each card keeps its own ink. */
-.proto:not(#v2) .scr .pr .prk{font-weight:400!important;line-height:16px!important;opacity:.8}
+/* ---- home promo carousel (Eden 06.12, final): the cards stay exactly as they were (colours, ink, eyebrow, button).
+   Only the titles are fixed: 16 Bold in a 2-line slot, so the details line and button sit at the same height in every card. */
 .proto:not(#v2) .scr .pr>b{min-height:44px!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-.proto:not(#v2) .scr .pr>small{opacity:.8}
 
 /* section titles never carry an arrow (only "בשבילך" had one) */
 .proto:not(#v2) .scr .fsec svg{display:none!important}
