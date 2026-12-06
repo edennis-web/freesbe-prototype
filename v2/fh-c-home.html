@@ -4848,7 +4848,10 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 .proto:not(#v2) .scr .pr{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;padding:16px 16px 16px 104px!important;min-height:0!important;color:#fff!important}
 .proto:not(#v2) .scr .pr.ev{background:linear-gradient(135deg,#003F3D 0%,#00726E 100%)!important}
 .proto:not(#v2) .scr .pr.tl{background:linear-gradient(135deg,#1F6E6D 0%,#368E8D 100%)!important}
-.proto:not(#v2) .scr .pr.yl{background:linear-gradient(135deg,#262626 0%,#3D4747 100%)!important}
+.proto:not(#v2) .scr .pr.yl{background:linear-gradient(135deg,#FFE500 0%,#FFD000 100%)!important}
+/* Eden 06.12: charging card back to its own yellow -> dark text on it (same sizes, same slots) */
+.proto:not(#v2) .scr .pr.yl, .proto:not(#v2) .scr .pr.yl>b{color:#262626!important}
+.proto:not(#v2) .scr .pr.yl .prk, .proto:not(#v2) .scr .pr.yl>small{color:rgba(38,38,38,.72)!important}
 .proto:not(#v2) .scr .pr .prk{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:rgba(255,255,255,.78)!important;margin:0 0 4px!important;opacity:1!important}
 .proto:not(#v2) .scr .pr>b{font-size:16px!important;line-height:22px!important;font-weight:700!important;color:#fff!important;min-height:44px!important;margin:0!important;
   display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
