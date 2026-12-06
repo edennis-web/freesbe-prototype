@@ -1758,6 +1758,23 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 .proto:not(#v2) .scr .v5p sup,.proto:not(#v2) .scr .cg-nums>div:first-child b em,.proto:not(#v2) .scr .c4-stats b[dir=ltr] em{font:inherit!important;color:inherit!important;letter-spacing:inherit!important;margin:0!important}
 /* home chips: the 3D icons' drawn part sits ~1px above the letters (measured ink, 03.12) -> lower them 1px */
 .proto:not(#v2) .scr .chips .chip img{transform:translateY(1px)}
+
+/* ---- home promo carousel (Eden 06.12): one typography system for every card, backgrounds may differ ----
+   slots, identical in every card: eyebrow 12 Regular -> title 16 Bold in a fixed 2-line slot -> details 12 Regular -> (button).
+   All text is the same ink, so the dark event card becomes a light turquoise tint. */
+.proto:not(#v2) .scr .prs{align-items:stretch!important}
+.proto:not(#v2) .scr .pr{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;padding:16px 16px 16px 104px!important;min-height:0!important;color:#262626!important}
+.proto:not(#v2) .scr .pr.ev{background:linear-gradient(135deg,#EAF8F8 0%,#C6ECEB 100%)!important}
+.proto:not(#v2) .scr .pr .prk{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:rgba(38,38,38,.72)!important;margin:0 0 4px!important;opacity:1!important}
+.proto:not(#v2) .scr .pr>b{font-size:16px!important;line-height:22px!important;font-weight:700!important;color:#262626!important;min-height:44px!important;margin:0!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.proto:not(#v2) .scr .pr>small{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:rgba(38,38,38,.72)!important;margin:4px 0 0!important;opacity:1!important}
+.proto:not(#v2) .scr .pr .prb{margin-top:12px!important;align-self:flex-start!important;height:32px!important;padding:0 14px!important;border-radius:16px!important;
+  display:inline-flex!important;align-items:center!important;background:#fff!important;color:#262626!important;font-size:12px!important;font-weight:700!important;box-shadow:0 1px 2px rgba(38,38,38,.08)!important}
+.proto:not(#v2) .scr .pr img{left:12px!important;width:80px!important;height:80px!important;top:50%!important;transform:translateY(-50%)!important}
+
+/* section titles never carry an arrow (only "בשבילך" had one) */
+.proto:not(#v2) .scr .fsec svg{display:none!important}
 </style>
 </body>
 </html>
