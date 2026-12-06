@@ -4841,24 +4841,12 @@ body:not(.proto):not(#v2) .screen,body:not(.proto):not(#v2) .screen:has(.lg){bac
 /* home chips: the 3D icons' drawn part sits ~1px above the letters (measured ink, 03.12) -> lower them 1px */
 .proto:not(#v2) .scr .chips .chip img{transform:translateY(1px)}
 
-/* ---- home promo carousel (Eden 06.12, round 2): one typography system for every card; white text on all of them,
-   so every card is a dark brand tone (event keeps its original dark green, turquoise -> DS dark turquoise, yellow -> DS dark #262626 (dark yellow looked muddy)).
-   slots, identical in every card: eyebrow 12 Regular -> title 16 Bold in a fixed 2-line slot -> details 12 Regular -> (button). */
-.proto:not(#v2) .scr .prs{align-items:stretch!important}
-.proto:not(#v2) .scr .pr{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;padding:16px 16px 16px 104px!important;min-height:0!important;color:#fff!important}
-.proto:not(#v2) .scr .pr.ev{background:linear-gradient(135deg,#003F3D 0%,#00726E 100%)!important}
-.proto:not(#v2) .scr .pr.tl{background:linear-gradient(135deg,#1F6E6D 0%,#368E8D 100%)!important}
-.proto:not(#v2) .scr .pr.yl{background:linear-gradient(135deg,#FFE500 0%,#FFD000 100%)!important}
-/* Eden 06.12: charging card back to its own yellow -> dark text on it (same sizes, same slots) */
-.proto:not(#v2) .scr .pr.yl, .proto:not(#v2) .scr .pr.yl>b{color:#262626!important}
-.proto:not(#v2) .scr .pr.yl .prk, .proto:not(#v2) .scr .pr.yl>small{color:rgba(38,38,38,.72)!important}
-.proto:not(#v2) .scr .pr .prk{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:rgba(255,255,255,.78)!important;margin:0 0 4px!important;opacity:1!important}
-.proto:not(#v2) .scr .pr>b{font-size:16px!important;line-height:22px!important;font-weight:700!important;color:#fff!important;min-height:44px!important;margin:0!important;
-  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
-.proto:not(#v2) .scr .pr>small{font-size:12px!important;line-height:16px!important;font-weight:400!important;color:rgba(255,255,255,.78)!important;margin:4px 0 0!important;opacity:1!important}
-.proto:not(#v2) .scr .pr .prb{margin-top:12px!important;align-self:flex-start!important;height:32px!important;padding:0 14px!important;border-radius:16px!important;
-  display:inline-flex!important;align-items:center!important;background:#fff!important;color:#003F3D!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
-.proto:not(#v2) .scr .pr img{left:12px!important;width:80px!important;height:80px!important;top:50%!important;transform:translateY(-50%)!important}
+/* ---- home promo carousel (Eden 06.12): keep the original cards (colours, image, button) and only unify the text:
+   eyebrow 12 Regular (not bold, so it never competes with the title), title 16 Bold in a fixed 2-line slot so the
+   details line and the button sit at the same height in every card, details 12 Regular. Each card keeps its own ink. */
+.proto:not(#v2) .scr .pr .prk{font-weight:400!important;line-height:16px!important;opacity:.8}
+.proto:not(#v2) .scr .pr>b{min-height:44px!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.proto:not(#v2) .scr .pr>small{opacity:.8}
 
 /* section titles never carry an arrow (only "בשבילך" had one) */
 .proto:not(#v2) .scr .fsec svg{display:none!important}
